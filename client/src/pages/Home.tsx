@@ -97,20 +97,10 @@ export default function Home() {
             {/* Product Images */}
             <div className="flex flex-col gap-6">
               <div className="bg-white rounded-lg p-8 shadow-md border border-border">
-                <div className="bg-gradient-to-br from-red-100 to-amber-50 rounded-lg p-12 flex items-center justify-center h-64">
-                  <div className="text-center">
-                    <div className="text-6xl font-bold text-primary mb-2">200g</div>
-                    <p className="text-gray-600">Sample Pack</p>
-                  </div>
-                </div>
+                <img src="/200g-packaging.png" alt="200g Ibtihaj Tea Packaging" className="w-full h-auto rounded-lg object-cover" />
               </div>
               <div className="bg-white rounded-lg p-8 shadow-md border border-border">
-                <div className="bg-gradient-to-br from-red-100 to-amber-50 rounded-lg p-12 flex items-center justify-center h-64">
-                  <div className="text-center">
-                    <div className="text-6xl font-bold text-primary mb-2">500g</div>
-                    <p className="text-gray-600">Family Pack</p>
-                  </div>
-                </div>
+                <img src="/500g-packaging.png" alt="500g Ibtihaj Tea Packaging" className="w-full h-auto rounded-lg object-cover" />
               </div>
             </div>
 
@@ -131,7 +121,7 @@ export default function Home() {
                 <div className="space-y-3">
                   <div className="flex justify-between items-center pb-3 border-b border-border">
                     <span className="text-lg font-medium">200g (Sample Pack)</span>
-                    <span className="text-2xl font-bold text-primary">250 BDT</span>
+                    <span className="text-2xl font-bold text-primary">200 BDT</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-lg font-medium">500g (Family Pack)</span>
@@ -158,7 +148,7 @@ export default function Home() {
                   </li>
                   <li className="flex items-center gap-3">
                     <span className="text-accent text-xl">✓</span>
-                    <span className="text-gray-700">Requires less tea per cup</span>
+                    <span className="text-gray-700">Less Tea More Taste</span>
                   </li>
                 </ul>
               </div>

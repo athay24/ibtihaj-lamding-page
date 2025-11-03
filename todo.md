@@ -19,3 +19,8 @@
 
 - [x] Replace navigation text with Ibtihaj logo image
 - [x] Make logo clickable to return to home page
+
+- [x] Add 200g packaging image to product section
+- [x] Add 500g packaging image to product section
+- [x] Update 200g price to 200 BDT
+- [x] Update feature text to "Less Tea More Taste"
