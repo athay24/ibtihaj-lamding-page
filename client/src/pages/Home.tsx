@@ -22,9 +22,10 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation Bar */}
       <nav className="sticky top-0 z-50 bg-white shadow-sm">
-        <div className="container flex items-center justify-between py-4">
-          <div className="text-2xl font-bold text-primary">Ibtihaj</div>
-          <div className="text-sm text-muted-foreground">Premium Tea</div>
+        <div className="container flex items-center justify-between py-3">
+          <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center hover:opacity-90 transition-opacity">
+            <img src="/ibtihaj-logo.png" alt="Ibtihaj Logo" className="h-12 md:h-14 w-auto" />
+          </a>
         </div>
       </nav>
 

@@ -14,3 +14,8 @@
 - [x] Smooth scroll functionality for "Shop Our Signature Tea" button
 - [x] Responsive design for mobile and desktop
 - [x] Design styling (colors, typography, spacing)
+
+## Recent Updates
+
+- [x] Replace navigation text with Ibtihaj logo image
+- [x] Make logo clickable to return to home page
