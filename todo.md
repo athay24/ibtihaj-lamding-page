@@ -1,0 +1,16 @@
+# Ibtihaj Tea Landing Page - TODO
+
+## Features to Implement
+
+- [x] Hero Section with headline, sub-headline, and "Shop Our Signature Tea" button
+- [x] Trust Badges Section with 4 horizontal badges (Cash on Delivery, Home Delivery, 100% Authentic, Money Back Guarantee)
+- [x] Product & Offer Section with two-column layout (product images + details)
+- [x] Product pricing and features (200g/500g packs with prices and key features)
+- [x] Order buttons (Messenger and Phone call links)
+- [x] Social Proof Section with customer testimonials
+- [x] Brand Story Section ("Our Passion, Your Perfect Cup" and "Tired of Ordinary Tea?")
+- [x] Footer with logo, social links, contact, and copyright
+- [x] Navigation bar with Ibtihaj logo
+- [x] Smooth scroll functionality for "Shop Our Signature Tea" button
+- [x] Responsive design for mobile and desktop
+- [x] Design styling (colors, typography, spacing)
