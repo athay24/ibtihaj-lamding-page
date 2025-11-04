@@ -24,3 +24,6 @@
 - [x] Add 500g packaging image to product section
 - [x] Update 200g price to 200 BDT
 - [x] Update feature text to "Less Tea More Taste"
+
+- [x] Add Instagram link to footer
+- [x] Add WhatsApp messaging option to footer
