@@ -27,3 +27,8 @@
 
 - [x] Add Instagram link to footer
 - [x] Add WhatsApp messaging option to footer
+
+- [x] Add navigation bar with Shop, Reviews, Our Story, Contact links
+- [x] Add tea brewing image as hero background
+- [x] Update Facebook link to https://www.facebook.com/Ibtihaj.store
+- [x] Update Messenger link to https://m.me/Ibtihaj.store

@@ -13,29 +13,51 @@ import {
 
 export default function Home() {
   const productSectionRef = useRef<HTMLDivElement>(null);
+  const reviewsSectionRef = useRef<HTMLDivElement>(null);
+  const storySectionRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
 
   const scrollToProducts = () => {
     productSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const scrollToReviews = () => {
+    reviewsSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const scrollToStory = () => {
+    storySectionRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const scrollToFooter = () => {
+    footerRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* Navigation Bar */}
-      <nav className="sticky top-0 z-50 bg-white shadow-sm">
+      <nav className="sticky top-0 z-50 bg-white shadow-md">
         <div className="container flex items-center justify-between py-3">
           <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center hover:opacity-90 transition-opacity">
             <img src="/ibtihaj-logo.png" alt="Ibtihaj Logo" className="h-12 md:h-14 w-auto" />
           </a>
+          <div className="hidden md:flex items-center gap-8">
+            <button onClick={scrollToProducts} className="text-foreground hover:text-primary transition-colors font-medium">Shop</button>
+            <button onClick={scrollToReviews} className="text-foreground hover:text-primary transition-colors font-medium">Reviews</button>
+            <button onClick={scrollToStory} className="text-foreground hover:text-primary transition-colors font-medium">Our Story</button>
+            <button onClick={scrollToFooter} className="text-foreground hover:text-primary transition-colors font-medium">Contact</button>
+          </div>
         </div>
       </nav>
 
       {/* Section 1: Hero Section */}
-      <section className="bg-gradient-to-b from-amber-50 to-background py-20 md:py-32">
-        <div className="container max-w-4xl mx-auto text-center px-4">
-          <h1 className="text-4xl md:text-6xl font-bold text-primary mb-6 leading-tight">
+      <section className="relative py-20 md:py-40 bg-cover bg-center" style={{ backgroundImage: 'url(/hero-background.png)', backgroundAttachment: 'fixed' }}>
+        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="relative container max-w-4xl mx-auto text-center px-4">
+          <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg">
             The Tea that Tells the Tale of Bangladesh.
           </h1>
-          <p className="text-lg md:text-xl text-gray-700 mb-8 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-white mb-8 leading-relaxed max-w-2xl mx-auto drop-shadow-md">
             Handpicked from the earliest harvest to bring out the purest flavor and aroma. Every sip tells a story of our soil, our people, and our heritage.
           </p>
           <Button 
@@ -156,7 +178,7 @@ export default function Home() {
               {/* Order Buttons */}
               <div className="space-y-3 pt-4">
                 <a 
-                  href="https://m.me/ibtihaj" 
+                  href="https://m.me/Ibtihaj.store" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="block"
@@ -182,7 +204,7 @@ export default function Home() {
       </section>
 
       {/* Section 4: Social Proof */}
-      <section className="py-16 md:py-24 bg-white border-t border-border">
+      <section ref={reviewsSectionRef} className="py-16 md:py-24 bg-white border-t border-border">
         <div className="container">
           <div className="text-center mb-12">
             <h2 className="text-4xl md:text-5xl font-bold text-primary mb-4">
@@ -244,7 +266,7 @@ export default function Home() {
       </section>
 
       {/* Section 5: The Ibtihaj Difference */}
-      <section className="py-16 md:py-24 bg-background">
+      <section ref={storySectionRef} className="py-16 md:py-24 bg-background">
         <div className="container max-w-3xl mx-auto">
           <div className="space-y-12">
             {/* First Story */}
@@ -274,7 +296,7 @@ export default function Home() {
       </section>
 
       {/* Section 6: Footer */}
-      <footer className="bg-white border-t border-border py-12">
+      <footer ref={footerRef} className="bg-white border-t border-border py-12">
         <div className="container">
           <div className="grid md:grid-cols-3 gap-8 mb-8">
             {/* Logo & Brand */}
@@ -288,7 +310,7 @@ export default function Home() {
               <h4 className="font-semibold text-foreground mb-4">Follow Us</h4>
               <div className="space-y-3">
                 <a 
-                  href="https://www.facebook.com/ibtihaj" 
+                  href="https://www.facebook.com/Ibtihaj.store" 
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-primary hover:text-red-700 transition-colors"
