@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { 
   Truck, 
   Leaf, 
@@ -8,10 +8,13 @@ import {
   RotateCcw,
   MessageCircle,
   Phone,
-  Star
+  Star,
+  Menu,
+  X
 } from "lucide-react";
 
 export default function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const productSectionRef = useRef<HTMLDivElement>(null);
   const reviewsSectionRef = useRef<HTMLDivElement>(null);
   const storySectionRef = useRef<HTMLDivElement>(null);
@@ -19,18 +22,22 @@ export default function Home() {
 
   const scrollToProducts = () => {
     productSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    setMobileMenuOpen(false);
   };
 
   const scrollToReviews = () => {
     reviewsSectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    setMobileMenuOpen(false);
   };
 
   const scrollToStory = () => {
     storySectionRef.current?.scrollIntoView({ behavior: "smooth" });
+    setMobileMenuOpen(false);
   };
 
   const scrollToFooter = () => {
     footerRef.current?.scrollIntoView({ behavior: "smooth" });
+    setMobileMenuOpen(false);
   };
 
   return (
@@ -41,13 +48,41 @@ export default function Home() {
           <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="flex items-center hover:opacity-90 transition-opacity">
             <img src="/ibtihaj-logo.png" alt="Ibtihaj Logo" className="h-12 md:h-14 w-auto" />
           </a>
+          
+          {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             <button onClick={scrollToProducts} className="text-foreground hover:text-primary transition-colors font-medium">Shop</button>
             <button onClick={scrollToReviews} className="text-foreground hover:text-primary transition-colors font-medium">Reviews</button>
             <button onClick={scrollToStory} className="text-foreground hover:text-primary transition-colors font-medium">Our Story</button>
             <button onClick={scrollToFooter} className="text-foreground hover:text-primary transition-colors font-medium">Contact</button>
+            <a href="https://m.me/Ibtihaj.store" target="_blank" rel="noopener noreferrer" className="ml-4">
+              <Button className="bg-accent hover:bg-yellow-600 text-accent-foreground px-6 py-2 font-semibold rounded-lg transition-all">
+                Order Now
+              </Button>
+            </a>
           </div>
+
+          {/* Mobile Menu Button */}
+          <button 
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            aria-label="Toggle menu"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+
+        {/* Mobile Navigation Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden bg-white border-t border-border py-4">
+            <div className="container flex flex-col gap-4">
+              <button onClick={scrollToProducts} className="text-left text-foreground hover:text-primary transition-colors font-medium py-2">Shop</button>
+              <button onClick={scrollToReviews} className="text-left text-foreground hover:text-primary transition-colors font-medium py-2">Reviews</button>
+              <button onClick={scrollToStory} className="text-left text-foreground hover:text-primary transition-colors font-medium py-2">Our Story</button>
+              <button onClick={scrollToFooter} className="text-left text-foreground hover:text-primary transition-colors font-medium py-2">Contact</button>
+            </div>
+          </div>
+        )}
       </nav>
 
       {/* Section 1: Hero Section */}
@@ -118,11 +153,17 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             {/* Product Images */}
             <div className="flex flex-col gap-6">
-              <div className="bg-white rounded-lg p-8 shadow-md border border-border">
-                <img src="/200g-packaging.png" alt="200g Ibtihaj Tea Packaging" className="w-full h-auto rounded-lg object-cover" />
+              <div>
+                <h3 className="text-lg font-semibold text-primary mb-3">200g Sample Pack</h3>
+                <div className="bg-white rounded-lg p-8 shadow-md border border-border">
+                  <img src="/200g-packaging.png" alt="200g Ibtihaj Tea Packaging" className="w-full h-auto rounded-lg object-cover" />
+                </div>
               </div>
-              <div className="bg-white rounded-lg p-8 shadow-md border border-border">
-                <img src="/500g-packaging.png" alt="500g Ibtihaj Tea Packaging" className="w-full h-auto rounded-lg object-cover" />
+              <div>
+                <h3 className="text-lg font-semibold text-primary mb-3">500g Family Pack</h3>
+                <div className="bg-white rounded-lg p-8 shadow-md border border-border">
+                  <img src="/500g-packaging.png" alt="500g Ibtihaj Tea Packaging" className="w-full h-auto rounded-lg object-cover" />
+                </div>
               </div>
             </div>
 
@@ -213,54 +254,100 @@ export default function Home() {
             <p className="text-gray-600 text-lg">Join thousands of satisfied tea lovers</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Testimonial 1 */}
-            <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-accent text-accent" />
-                ))}
-              </div>
-              <p className="text-gray-700 mb-4 italic text-lg">
-                "One of the best i have ever tested!"
-              </p>
-              <div className="border-t border-border pt-4">
-                <p className="font-semibold text-foreground">Shohan Al Mamun</p>
-                <p className="text-sm text-muted-foreground">Assistant Manager, Jalalabad Gas</p>
-              </div>
-            </Card>
+          <div className="overflow-x-auto pb-4 -mx-4 px-4">
+            <style>{`
+              @keyframes scroll {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(calc(-100% - 24px)); }
+              }
+              .carousel-container {
+                animation: scroll 30s linear infinite;
+              }
+              .carousel-container:hover {
+                animation-play-state: paused;
+              }
+            `}</style>
+            <div className="carousel-container flex gap-6 min-w-max">
+              {/* Testimonial 1 */}
+              <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow flex-shrink-0 w-80">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic text-lg">
+                  "Amazing flavour, Thank you Ibtihaj."
+                </p>
+                <div className="border-t border-border pt-4">
+                  <p className="font-semibold text-foreground">Farzana Nishe</p>
+                  <p className="text-sm text-muted-foreground">Manager, Fiber at Home LTD.</p>
+                </div>
+              </Card>
 
-            {/* Testimonial 2 */}
-            <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-accent text-accent" />
-                ))}
-              </div>
-              <p className="text-gray-700 mb-4 italic text-lg">
-                "এক কথায় অসাধারন"
-              </p>
-              <div className="border-t border-border pt-4">
-                <p className="font-semibold text-foreground">TAHIYA TABASSUM</p>
-                <p className="text-sm text-muted-foreground">Medical Officer, Central Hospital Limited</p>
-              </div>
-            </Card>
+              {/* Testimonial 2 */}
+              <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow flex-shrink-0 w-80">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic text-lg">
+                  "Great liquor and fragrance to keep my mood fresh all the day long !!!"
+                </p>
+                <div className="border-t border-border pt-4">
+                  <p className="font-semibold text-foreground">MD. Raisul Islam Rabbi</p>
+                  <p className="text-sm text-muted-foreground">Senior Officer, WOORI Bank Bangladesh</p>
+                </div>
+              </Card>
 
-            {/* Testimonial 3 */}
-            <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-5 h-5 fill-accent text-accent" />
-                ))}
-              </div>
-              <p className="text-gray-700 mb-4 italic text-lg">
-                "Indeed, it is the best Sylheti garden tea I have ever tasted! Totally love the mystic aroma and gentle color..."
-              </p>
-              <div className="border-t border-border pt-4">
-                <p className="font-semibold text-foreground">KHADIZATUL KOBRA NAHIN</p>
-                <p className="text-sm text-muted-foreground">Climate Change Expert, WaterAid</p>
-              </div>
-            </Card>
+              {/* Testimonial 3 */}
+              <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow flex-shrink-0 w-80">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic text-lg">
+                  "This product offers great quality tea with an attractive aroma. Highly recommended. Best quality I have ever had."
+                </p>
+                <div className="border-t border-border pt-4">
+                  <p className="font-semibold text-foreground">Anup Aich</p>
+                  <p className="text-sm text-muted-foreground">Assistant Engineer, DPDC</p>
+                </div>
+              </Card>
+
+              {/* Testimonial 4 */}
+              <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow flex-shrink-0 w-80">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic text-lg">
+                  "The flavour is very pleasant, brilliantly executed and incredibly refreshing. Best tea in Bangladesh."
+                </p>
+                <div className="border-t border-border pt-4">
+                  <p className="font-semibold text-foreground">Foysal Ahmed</p>
+                  <p className="text-sm text-muted-foreground">TSO, IFIC BANK</p>
+                </div>
+              </Card>
+
+              {/* Testimonial 5 */}
+              <Card className="p-6 border border-border shadow-sm hover:shadow-md transition-shadow flex-shrink-0 w-80">
+                <div className="flex gap-1 mb-4">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-5 h-5 fill-accent text-accent" />
+                  ))}
+                </div>
+                <p className="text-gray-700 mb-4 italic text-lg">
+                  "ইবতিহাজ এর চা টা বেশ ভাল লেগেছে। চা পাতা কম লাগে আর খেতেও ভাল ইনশাল্লাহ। আল্লাহ তোমাদের ব্রান্ডকে ভালভাবে এগিয়ে নিয়ে যাক।"
+                </p>
+                <div className="border-t border-border pt-4">
+                  <p className="font-semibold text-foreground">Mahbubur Rahman Chowdhury</p>
+                  <p className="text-sm text-muted-foreground">Chevron Bangladesh</p>
+                </div>
+              </Card>
+            </div>
           </div>
         </div>
       </section>

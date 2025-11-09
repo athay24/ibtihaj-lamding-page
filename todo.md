@@ -32,3 +32,10 @@
 - [x] Add tea brewing image as hero background
 - [x] Update Facebook link to https://www.facebook.com/Ibtihaj.store
 - [x] Update Messenger link to https://m.me/Ibtihaj.store
+
+- [x] Fix mobile navigation bar visibility
+- [ ] Add database support to website
+
+- [x] Add "Order Now" button to navigation bar
+- [x] Add titles for 200g and 500g product packs
+- [x] Update reviews section to horizontal auto-scrolling carousel with 5 new reviews
