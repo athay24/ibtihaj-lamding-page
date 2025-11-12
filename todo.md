@@ -39,3 +39,11 @@
 - [x] Add "Order Now" button to navigation bar
 - [x] Add titles for 200g and 500g product packs
 - [x] Update reviews section to horizontal auto-scrolling carousel with 5 new reviews
+
+
+## E-Commerce Phase 1 Upgrade
+
+- [x] Create Global Cart Context (CartContext.tsx)
+- [x] Add Shopping Cart icon and badge to navbar
+- [x] Create Cart Side-Panel component
+- [x] Update Product section with "Add to Cart" buttons

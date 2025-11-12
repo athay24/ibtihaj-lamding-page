@@ -10,11 +10,16 @@ import {
   Phone,
   Star,
   Menu,
-  X
+  X,
+  ShoppingCart
 } from "lucide-react";
+import { useCart } from "@/contexts/CartContext";
+import { CartSidePanel } from "@/components/CartSidePanel";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [cartPanelOpen, setCartPanelOpen] = useState(false);
+  const { getCartCount } = useCart();
   const productSectionRef = useRef<HTMLDivElement>(null);
   const reviewsSectionRef = useRef<HTMLDivElement>(null);
   const storySectionRef = useRef<HTMLDivElement>(null);
@@ -62,14 +67,30 @@ export default function Home() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
-            aria-label="Toggle menu"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+          {/* Shopping Cart Icon */}
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => setCartPanelOpen(true)}
+              className="relative p-2 text-foreground hover:text-primary transition-colors"
+              aria-label="Shopping cart"
+            >
+              <ShoppingCart className="w-6 h-6" />
+              {getCartCount() > 0 && (
+                <span className="absolute top-0 right-0 bg-red-600 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center">
+                  {getCartCount()}
+                </span>
+              )}
+            </button>
+
+            {/* Mobile Menu Button */}
+            <button 
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+              aria-label="Toggle menu"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation Menu */}
@@ -178,17 +199,47 @@ export default function Home() {
                 </p>
               </div>
 
-              {/* Pricing */}
+              {/* Pricing with Add to Cart */}
               <div className="bg-white rounded-lg p-6 border border-border space-y-4">
                 <h3 className="text-xl font-semibold text-foreground">Available Sizes & Pricing</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between items-center pb-3 border-b border-border">
-                    <span className="text-lg font-medium">200g (Sample Pack)</span>
-                    <span className="text-2xl font-bold text-primary">200 BDT</span>
+                    <div>
+                      <span className="text-lg font-medium">200g (Sample Pack)</span>
+                      <p className="text-sm text-muted-foreground">200 BDT</p>
+                    </div>
+                    <Button 
+                      onClick={() => {
+                        useCart().addToCart({
+                          name: "Ibtihaj Signature Flush Tea",
+                          size: "200g",
+                          price: 200
+                        });
+                        setCartPanelOpen(true);
+                      }}
+                      className="bg-accent hover:bg-yellow-600 text-accent-foreground px-4 py-2 font-semibold rounded-lg transition-all"
+                    >
+                      Add to Cart
+                    </Button>
                   </div>
                   <div className="flex justify-between items-center">
-                    <span className="text-lg font-medium">500g (Family Pack)</span>
-                    <span className="text-2xl font-bold text-primary">450 BDT</span>
+                    <div>
+                      <span className="text-lg font-medium">500g (Family Pack)</span>
+                      <p className="text-sm text-muted-foreground">450 BDT</p>
+                    </div>
+                    <Button 
+                      onClick={() => {
+                        useCart().addToCart({
+                          name: "Ibtihaj Signature Flush Tea",
+                          size: "500g",
+                          price: 450
+                        });
+                        setCartPanelOpen(true);
+                      }}
+                      className="bg-accent hover:bg-yellow-600 text-accent-foreground px-4 py-2 font-semibold rounded-lg transition-all"
+                    >
+                      Add to Cart
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -453,6 +504,9 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Cart Side Panel */}
+      <CartSidePanel isOpen={cartPanelOpen} onClose={() => setCartPanelOpen(false)} />
     </div>
   );
 }
