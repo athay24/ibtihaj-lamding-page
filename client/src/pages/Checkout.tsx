@@ -51,7 +51,7 @@ export default function Checkout() {
     setIsSubmitting(true);
 
     try {
-      await createOrderMutation.mutateAsync({
+      const result = await createOrderMutation.mutateAsync({
         customerName: formData.customerName,
         customerEmail: formData.customerEmail,
         customerPhone: formData.customerPhone,
@@ -68,6 +68,26 @@ export default function Checkout() {
         })),
         totalAmount: total,
       });
+
+      // Store order data in session storage for confirmation page
+      sessionStorage.setItem("lastOrderNumber", result.orderNumber);
+      sessionStorage.setItem("lastOrderData", JSON.stringify({
+        customerName: formData.customerName,
+        customerEmail: formData.customerEmail,
+        customerPhone: formData.customerPhone,
+        shippingAddress: formData.shippingAddress,
+        city: formData.city,
+        postalCode: formData.postalCode,
+        notes: formData.notes,
+        items: cartItems.map(item => ({
+          productName: item.name,
+          size: item.size,
+          quantity: item.quantity,
+          unitPrice: item.price,
+          totalPrice: item.price * item.quantity,
+        })),
+        totalAmount: total,
+      }));
 
       // Clear cart and redirect to confirmation
       clearCart();

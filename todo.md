@@ -65,3 +65,11 @@
 - [x] Fixed React hooks error - moved useCart hook call from onClick handlers to component level
 
 - [x] Fixed NaN orderId issue in order creation - used Drizzle's $returningId() method
+
+
+## Order Confirmation Page
+
+- [x] Create OrderConfirmation page component
+- [x] Display order success message
+- [x] Show order number and details
+- [x] Add navigation back to home
