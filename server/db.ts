@@ -99,15 +99,16 @@ export async function createOrder(orderData: InsertOrder, items: Omit<InsertOrde
   }
 
   try {
-    const result = await db.insert(orders).values(orderData);
-    const orderId = (result as any).insertId;
+    const insertResult = await db.insert(orders).values(orderData).$returningId();
+    const orderId = insertResult[0]?.id || insertResult[0];
 
-    // Insert order items
-    const itemsWithOrderId = items.map(item => ({
-      ...item,
-      orderId: Number(orderId),
-    }));
-    await db.insert(orderItems).values(itemsWithOrderId);
+    if (orderId && items.length > 0) {
+      const itemsWithOrderId = items.map(item => ({
+        ...item,
+        orderId: Number(orderId),
+      }));
+      await db.insert(orderItems).values(itemsWithOrderId);
+    }
 
     return { orderId: Number(orderId), ...orderData };
   } catch (error) {
