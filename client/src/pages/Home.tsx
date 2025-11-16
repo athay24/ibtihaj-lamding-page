@@ -24,7 +24,7 @@ export default function Home() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartPanelOpen, setCartPanelOpen] = useState(false);
-  const { getCartCount } = useCart();
+  const { getCartCount, addToCart } = useCart();
   const productSectionRef = useRef<HTMLDivElement>(null);
   const reviewsSectionRef = useRef<HTMLDivElement>(null);
   const storySectionRef = useRef<HTMLDivElement>(null);
@@ -215,7 +215,7 @@ export default function Home() {
                     </div>
                     <Button 
                       onClick={() => {
-                        useCart().addToCart({
+                        addToCart({
                           name: "Ibtihaj Signature Flush Tea",
                           size: "200g",
                           price: 200
@@ -234,7 +234,7 @@ export default function Home() {
                     </div>
                     <Button 
                       onClick={() => {
-                        useCart().addToCart({
+                        addToCart({
                           name: "Ibtihaj Signature Flush Tea",
                           size: "500g",
                           price: 450

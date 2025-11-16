@@ -58,3 +58,8 @@
 - [ ] Add persistent cart storage (localStorage)
 - [x] Create order management API endpoints
 - [ ] Implement order confirmation page
+
+
+## Bug Fixes
+
+- [x] Fixed React hooks error - moved useCart hook call from onClick handlers to component level
