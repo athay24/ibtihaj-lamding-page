@@ -1,3 +1,4 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useRef, useState } from "react";
@@ -17,6 +18,10 @@ import { useCart } from "@/contexts/CartContext";
 import { CartSidePanel } from "@/components/CartSidePanel";
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [cartPanelOpen, setCartPanelOpen] = useState(false);
   const { getCartCount } = useCart();

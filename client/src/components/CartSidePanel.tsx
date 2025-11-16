@@ -2,6 +2,7 @@ import React from 'react';
 import { X, Plus, Minus, Trash2 } from 'lucide-react';
 import { useCart } from '@/contexts/CartContext';
 import { Button } from '@/components/ui/button';
+import { useLocation } from 'wouter';
 
 interface CartSidePanelProps {
   isOpen: boolean;
@@ -10,6 +11,7 @@ interface CartSidePanelProps {
 
 export const CartSidePanel: React.FC<CartSidePanelProps> = ({ isOpen, onClose }) => {
   const { cartItems, removeFromCart, updateQuantity, getCartTotal } = useCart();
+  const [, navigate] = useLocation() as any;
 
   return (
     <>
@@ -101,7 +103,13 @@ export const CartSidePanel: React.FC<CartSidePanelProps> = ({ isOpen, onClose })
                 {getCartTotal().toFixed(0)} BDT
               </span>
             </div>
-            <Button className="w-full bg-primary hover:bg-red-700 text-white py-6 text-lg font-semibold rounded-lg transition-all">
+            <Button 
+              onClick={() => {
+                navigate('/checkout');
+                onClose();
+              }}
+              className="w-full bg-primary hover:bg-red-700 text-white py-6 text-lg font-semibold rounded-lg transition-all"
+            >
               Proceed to Checkout
             </Button>
           </div>

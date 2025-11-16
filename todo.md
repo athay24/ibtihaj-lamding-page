@@ -47,3 +47,14 @@
 - [x] Add Shopping Cart icon and badge to navbar
 - [x] Create Cart Side-Panel component
 - [x] Update Product section with "Add to Cart" buttons
+
+
+## E-Commerce Phase 2 - Checkout & Database
+
+- [x] Upgrade project to include database support
+- [x] Create database schema for orders and customers
+- [x] Create Checkout page component
+- [x] Implement COD payment method
+- [ ] Add persistent cart storage (localStorage)
+- [x] Create order management API endpoints
+- [ ] Implement order confirmation page
